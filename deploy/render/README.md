@@ -1,0 +1,5 @@
+# After 6 POS on Render
+
+Prepared for a new After 6 staff-only service; not a deployment. Review the monthly price in the hosting dashboard first. Apply this Blueprint from the approved After 6 repository branch only, never the preview website or FinCoPilot. This uses the existing API and PostgreSQL migrations. The owner setup page is closed without the generated private token. Do not put setup tokens, database URLs or login details in source or chat. No demo data or real customer records are imported by this manifest.
+
+Required verification before staff use: authenticated sign-in through HTTPS, existing schema migrations, Socket.IO reconnect, stable totals and stock on new devices, clean owner-only configuration, restore test, and same URL configured in the native APK. Old test menu prices are not approved for sale. A Render web service's local uploads directory is ephemeral unless an explicitly approved persistent disk or object storage is added; don't use it for permanent documents before configuring persistence. Verify printing from a local device rather than assuming a cloud server can access a USB printer.
