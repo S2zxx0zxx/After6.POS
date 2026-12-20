@@ -11,6 +11,7 @@ describe('ReservationsService list cap', () => {
       {} as never,
       {} as never,
       {} as never,
+      { resolveForOrder: jest.fn().mockResolvedValue(null) } as never,
     );
     await service.list('b1');
     expect(prisma.reservation.findMany).toHaveBeenCalledWith(

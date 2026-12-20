@@ -110,6 +110,7 @@ function makeService() {
     {} as never,
     {} as never,
     {} as never,
+    { resolveForOrder: jest.fn().mockResolvedValue(null) } as never,
   );
   return { svc, state, tx };
 }

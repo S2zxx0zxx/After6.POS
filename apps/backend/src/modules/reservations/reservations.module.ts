@@ -1,11 +1,12 @@
 import { Module } from '@nestjs/common';
 import { BranchAccessService } from '../../common/services/branch-access.service';
 import { NotificationsModule } from '../../notifications/notifications.module';
+import { CustomersModule } from '../customers/customers.module';
 import { ReservationsController } from './reservations.controller';
 import { ReservationsService } from './reservations.service';
 
 @Module({
-  imports: [NotificationsModule],
+  imports: [NotificationsModule, CustomersModule],
   controllers: [ReservationsController],
   providers: [ReservationsService, BranchAccessService],
   exports: [ReservationsService],

@@ -15,6 +15,7 @@ import type {
   RefundDepositDto,
   ReservationStatusDto,
 } from '@nodedr-restaurant/types';
+import { CustomersService } from '../customers/customers.service';
 import { EmailService } from '../email/email.service';
 import { NotificationsService } from '../../notifications/notifications.service';
 import { PrismaService } from '../../prisma/prisma.service';
@@ -52,6 +53,7 @@ export class ReservationsService {
     private readonly notifications: NotificationsService,
     private readonly webhooks: WebhooksService,
     private readonly email: EmailService,
+    private readonly customers: CustomersService,
   ) {}
 
   list(branchId: string, date?: string) {
@@ -252,6 +254,16 @@ export class ReservationsService {
             ...(autoConfirm ? { status: 'CONFIRMED' as const } : {}),
           },
         });
+        // Only website requests sync a customer. Use the same per-branch
+        // phone matching and transactional deduplication as the tills.
+        // Booking contact details never count as marketing consent.
+        if (options.fromWebsite) {
+          await this.customers.resolveForOrder(tx, branchId, {
+            name: reservation.customerName,
+            phone: reservation.phone,
+          });
+        }
+
         // Holding a table for a reservation marks it RESERVED on the floor
         // view immediately, not just when the guest physically arrives.
         if (reservation.tableId) {

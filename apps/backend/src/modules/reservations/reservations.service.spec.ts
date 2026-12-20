@@ -94,6 +94,7 @@ function buildService(overrides: {
     notifications as never,
     webhooks as never,
     email as never,
+    { resolveForOrder: jest.fn().mockResolvedValue(null) } as never,
   );
   return {
     service,
@@ -442,6 +443,7 @@ describe('ReservationsService.create idempotency', () => {
         isConfigured: () => false,
         send: jest.fn().mockResolvedValue(undefined),
       } as never,
+      { resolveForOrder: jest.fn().mockResolvedValue(null) } as never,
     );
   }
 
