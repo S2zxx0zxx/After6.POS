@@ -82,7 +82,7 @@ export function AppShell({
   const { data: shellDisplay } = useDisplaySettings(shellBranch);
 
   return (
-    <div className="flex h-dvh flex-col bg-background">
+    <div data-staff-dashboard className="flex h-dvh flex-col bg-background">
       <DemoBanner />
       <a
         href="#main-content"
@@ -95,6 +95,7 @@ export function AppShell({
       {/* Desktop sidebar */}
       <aside
         id="app-sidebar"
+        data-after6-sidebar
         aria-label={translate("Main navigation")}
         className={`relative hidden shrink-0 transition-[width] duration-200 motion-reduce:transition-none lg:block ${collapsed ? "w-[4.5rem]" : "w-64"}`}
       >
@@ -116,7 +117,7 @@ export function AppShell({
 
       {/* Mobile drawer */}
       <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
-        <SheetContent side="left" className="w-72 bg-sidebar p-0">
+        <SheetContent side="left" data-after6-sidebar className="w-72 bg-sidebar p-0">
           <SheetTitle className="sr-only">{translate("Navigation")}</SheetTitle>
           <div className="flex h-16 items-center gap-2 px-5">
             <RestaurantBrand />

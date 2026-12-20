@@ -26,7 +26,7 @@ import {
   useDashboardTrends,
   useSaveDashboardPrefs,
 } from "@/hooks/use-dashboard";
-import { useRealtimeState } from "@/lib/realtime-status";
+import { RealtimeBadge } from "@/components/layout/realtime-badge";
 import { cn } from "@/lib/utils";
 
 const ONLINE_ORDER_TYPES = new Set(["QR_ORDER", "KIOSK"]);
@@ -76,7 +76,7 @@ function StatCard({
           <div className="absolute top-0 left-0 h-1 w-full bg-primary" />
         )}
         <div className="flex items-center justify-between">
-          <span className={cn("font-medium text-muted-foreground", compact ? "text-xs" : "text-xs sm:text-[13px]")}>
+          <span className={cn("font-bold text-foreground", compact ? "text-xs" : "text-xs sm:text-[13px]")}>
             {label}
           </span>
           <div
@@ -151,7 +151,6 @@ export default function DashboardPage() {
   const [viewingOrderId, setViewingOrderId] = useState<string | null>(null);
   const [customizing, setCustomizing] = useState(false);
   const { data: me } = useCurrentUser();
-  const realtime = useRealtimeState();
   const [now] = useState(() => new Date());
   const hour = now.getHours();
   const greeting = hour < 12 ? t("Good morning") : hour < 17 ? t("Good afternoon") : t("Good evening");
@@ -178,28 +177,8 @@ export default function DashboardPage() {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="mb-1 flex items-center gap-2">
-            <span
-              className={cn(
-                "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold",
-                realtime === "live"
-                  ? "border-success/25 bg-success/10 text-success"
-                  : "border-warning/25 bg-warning/10 text-warning"
-              )}
-            >
-              <span className="relative flex h-2 w-2" aria-hidden>
-                {realtime === "live" && (
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success/60 motion-reduce:animate-none" />
-                )}
-                <span
-                  className={cn(
-                    "relative inline-flex h-2 w-2 rounded-full",
-                    realtime === "live" ? "bg-success" : "bg-warning"
-                  )}
-                />
-              </span>
-              {realtime === "live" ? "Live" : realtime === "connecting" ? "Connecting…" : "Not updating"}
-            </span>
-            <span className="text-xs text-muted-foreground hidden sm:inline">· {today}</span>
+            <RealtimeBadge />
+            <span className="text-xs font-semibold text-[var(--metadata-text)] hidden sm:inline">· {today}</span>
           </div>
           <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
             {greeting}

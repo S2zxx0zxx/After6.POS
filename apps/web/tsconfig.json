@@ -37,7 +37,9 @@
     ".next/dev/types/**/*.ts",
     "**/*.mts",
     ".next-monochrome/types/**/*.ts",
-    ".next-monochrome/dev/types/**/*.ts"
+    ".next-monochrome/dev/types/**/*.ts",
+    ".next-readability/types/**/*.ts",
+    ".next-readability/dev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules"

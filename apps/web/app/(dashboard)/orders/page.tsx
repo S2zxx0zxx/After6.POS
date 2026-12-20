@@ -5,6 +5,7 @@ import { type Translate, useI18n } from "@/lib/i18n/context";
 import { Clock, Trash2, X } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
+import { RealtimeBadge } from "@/components/layout/realtime-badge";
 import { ScanOrderInput } from "@/components/orders/scan-order-input";
 import { DeleteOrdersDialog } from "@/components/orders/delete-orders-dialog";
 import { ChannelBadge, TypeBadge } from "@/components/orders/channel-badges";
@@ -45,7 +46,7 @@ const FILTERS: { key: string; label: string; channel?: OrderChannel; type?: stri
 
 const chip = (on: boolean) =>
   cn(
-    "rounded-full border px-3.5 py-1.5 text-sm transition-colors",
+    "rounded-full border px-3.5 py-1.5 text-sm font-bold transition-colors",
     on
       ? "border-primary bg-primary text-primary-foreground"
       : "border-border text-muted-foreground hover:bg-secondary",
@@ -104,7 +105,10 @@ function OrdersView() {
   return (
     <div className="flex flex-col gap-5">
       <div>
-        <h1 className="text-[32px] font-semibold tracking-tight text-foreground">{translate("Orders")}</h1>
+        <div className="mb-1 flex flex-wrap items-center gap-x-3 gap-y-1">
+          <h1 className="text-[32px] font-bold tracking-tight text-foreground">{translate("Orders")}</h1>
+          <RealtimeBadge />
+        </div>
         <p className="text-sm text-muted-foreground">
           {translate("Accept new online orders and manage everything in progress")}
         </p>
@@ -202,7 +206,7 @@ function OrdersView() {
       >
         <div
           className={cn(
-            "flex items-center gap-3 rounded-2xl border border-border bg-card px-4 py-2.5 shadow-[0_12px_32px_rgba(23,21,34,0.14)]",
+            "flex items-center gap-3 rounded-2xl border border-border bg-card px-4 py-2.5 shadow-[0_12px_32px_rgba(24,24,24,0.14)]",
             visibleSelected.length > 0 && "pointer-events-auto",
           )}
         >

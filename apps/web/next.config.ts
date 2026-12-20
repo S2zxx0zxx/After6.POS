@@ -29,7 +29,9 @@ const SECURITY_HEADERS = [
 const nextConfig: NextConfig = {
   output: "standalone",
   // Keep the previous loopback QA build usable while validating a replacement.
-  distDir: process.env.AFTER6_MONOCHROME_STAGE === "1" ? ".next-monochrome" : ".next",
+  distDir: process.env.AFTER6_POS_READABILITY === "1"
+    ? ".next-readability"
+    : process.env.AFTER6_MONOCHROME_STAGE === "1" ? ".next-monochrome" : ".next",
   images: {
     // The backend's upload folder (proxied through /api) plus the app's own
     // static images. Deliberately not "/**": that would let the optimizer fetch

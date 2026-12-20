@@ -20,3 +20,5 @@ docker-compose.override.yml
 windows/msix/Launcher/bin/
 windows/msix/Launcher/obj/
 /apps/web/.next-monochrome/
+
+/apps/web/.next-readability/
