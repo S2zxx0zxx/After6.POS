@@ -20,13 +20,13 @@ export const metadata: Metadata = {
   manifest: "/manifest.json",
   robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
   icons: {
-    icon: [{ url: "/icons/favicon-32.png", sizes: "32x32", type: "image/png" }],
+    icon: [{ url: "/icons/after6-monochrome.svg", sizes: "any", type: "image/svg+xml" }],
     apple: [{ url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }],
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#1b1510",
+  themeColor: "#111111",
   // Lets the bottom nav / sheets sit inside the notch + home-indicator safe areas.
   viewportFit: "cover",
 };

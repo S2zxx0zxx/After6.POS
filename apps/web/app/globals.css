@@ -55,83 +55,83 @@
 
 :root {
   /* Product Design System v1.0 (see ~/.claude/skills/product-design-system and
-     DESIGN_SYSTEM.md). AFTER 6 surfaces: warm paper, espresso and gold. */
-  --background: #FBF5E8;
-  --foreground: #231B13;
-  --card: #FFFCF5;
-  --card-foreground: #231B13;
-  --popover: #FFFCF5;
-  --popover-foreground: #231B13;
-  --primary: #805624;
-  --primary-hover: #684319;
-  --primary-foreground: #FFFCF5;
-  --secondary: #F1E8D8;
-  --secondary-foreground: #231B13;
-  --muted: #F1E8D8;
-  --muted-foreground: #645241;
-  --accent: #F4E8D1;
-  --accent-foreground: #66461F;
-  --destructive: #C43D4D;
+     DESIGN_SYSTEM.md). AFTER 6 signature monochrome palette. */
+  --background: #F7F7F7;
+  --foreground: #111111;
+  --card: #FFFFFF;
+  --card-foreground: #111111;
+  --popover: #FFFFFF;
+  --popover-foreground: #111111;
+  --primary: #111111;
+  --primary-hover: #303030;
+  --primary-foreground: #FFFFFF;
+  --secondary: #EEEEEE;
+  --secondary-foreground: #181818;
+  --muted: #EFEFEF;
+  --muted-foreground: #535353;
+  --accent: #E6E6E6;
+  --accent-foreground: #181818;
+  --destructive: #292929;
   --destructive-foreground: #FFFFFF;
-  --success: #18845B;
-  --warning: #A65C00;
-  --info: #2863B8;
-  --border: #DED1BA;
-  --input: #B9A68B;
-  --ring: #8F5D1F;
-  --chart-1: #805624;
-  --chart-2: #18845B;
-  --chart-3: #A65C00;
-  --chart-4: #2863B8;
-  --chart-5: #71717A;
+  --success: #252525;
+  --warning: #494949;
+  --info: #383838;
+  --border: #D6D6D6;
+  --input: #909090;
+  --ring: #242424;
+  --chart-1: #111111;
+  --chart-2: #414141;
+  --chart-3: #626262;
+  --chart-4: #808080;
+  --chart-5: #A0A0A0;
   --radius: 0.75rem;
-  --sidebar: #FFFCF5;
-  --sidebar-foreground: #231B13;
-  --sidebar-primary: #805624;
-  --sidebar-primary-foreground: #FFFCF5;
-  --sidebar-accent: #F4E8D1;
-  --sidebar-accent-foreground: #66461F;
-  --sidebar-border: #DED1BA;
-  --sidebar-ring: #8F5D1F;
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #111111;
+  --sidebar-primary: #111111;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #ECECEC;
+  --sidebar-accent-foreground: #111111;
+  --sidebar-border: #D6D6D6;
+  --sidebar-ring: #242424;
 }
 
 .dark {
-  --background: #17130F;
-  --foreground: #FFF6E7;
-  --card: #211A13;
-  --card-foreground: #FFF6E7;
-  --popover: #211A13;
-  --popover-foreground: #FFF6E7;
-  --primary: #E7BB72;
-  --primary-hover: #F2CD90;
-  --primary-foreground: #211609;
-  --secondary: #2D2319;
-  --secondary-foreground: #FFF6E7;
-  --muted: #2D2319;
-  --muted-foreground: #BFB09A;
-  --accent: #3E2D1C;
-  --accent-foreground: #F3D6A6;
-  --destructive: #FF7A88;
-  --destructive-foreground: #18181B;
-  --success: #5BC69A;
-  --warning: #F2BA62;
-  --info: #80B4FF;
-  --border: #513E2A;
-  --input: #65503A;
-  --ring: #80B4FF;
-  --chart-1: #E7BB72;
-  --chart-2: #5BC69A;
-  --chart-3: #F2BA62;
-  --chart-4: #80B4FF;
-  --chart-5: #BFB09A;
-  --sidebar: #211A13;
-  --sidebar-foreground: #FFF6E7;
-  --sidebar-primary: #E7BB72;
-  --sidebar-primary-foreground: #211609;
-  --sidebar-accent: #3E2D1C;
-  --sidebar-accent-foreground: #F3D6A6;
-  --sidebar-border: #513E2A;
-  --sidebar-ring: #80B4FF;
+  --background: #101010;
+  --foreground: #F7F7F7;
+  --card: #181818;
+  --card-foreground: #F7F7F7;
+  --popover: #1B1B1B;
+  --popover-foreground: #F7F7F7;
+  --primary: #F5F5F5;
+  --primary-hover: #DADADA;
+  --primary-foreground: #111111;
+  --secondary: #262626;
+  --secondary-foreground: #F3F3F3;
+  --muted: #242424;
+  --muted-foreground: #BCBCBC;
+  --accent: #333333;
+  --accent-foreground: #FFFFFF;
+  --destructive: #DADADA;
+  --destructive-foreground: #111111;
+  --success: #E4E4E4;
+  --warning: #C4C4C4;
+  --info: #D3D3D3;
+  --border: #454545;
+  --input: #818181;
+  --ring: #D7D7D7;
+  --chart-1: #FAFAFA;
+  --chart-2: #C9C9C9;
+  --chart-3: #A0A0A0;
+  --chart-4: #818181;
+  --chart-5: #676767;
+  --sidebar: #161616;
+  --sidebar-foreground: #F7F7F7;
+  --sidebar-primary: #F5F5F5;
+  --sidebar-primary-foreground: #111111;
+  --sidebar-accent: #292929;
+  --sidebar-accent-foreground: #F5F5F5;
+  --sidebar-border: #454545;
+  --sidebar-ring: #D7D7D7;
 }
 
 /* Customer kiosk (/kiosk/*): always the light palette, whatever the device's
@@ -140,33 +140,33 @@
    utilities are unaffected. */
 .kiosk-root {
   color-scheme: light;
-  --background: #FBF5E8;
-  --foreground: #231B13;
-  --card: #FFFCF5;
-  --card-foreground: #231B13;
-  --popover: #FFFCF5;
-  --popover-foreground: #231B13;
-  --primary: #805624;
-  --primary-foreground: #FFFCF5;
-  --secondary: #F1E8D8;
-  --secondary-foreground: #231B13;
-  --muted: #F1E8D8;
-  --muted-foreground: #645241;
-  --accent: #F4E8D1;
-  --accent-foreground: #66461F;
-  --destructive: #C43D4D;
+  --background: #F7F7F7;
+  --foreground: #111111;
+  --card: #FFFFFF;
+  --card-foreground: #111111;
+  --popover: #FFFFFF;
+  --popover-foreground: #111111;
+  --primary: #111111;
+  --primary-foreground: #FFFFFF;
+  --secondary: #EEEEEE;
+  --secondary-foreground: #181818;
+  --muted: #EFEFEF;
+  --muted-foreground: #535353;
+  --accent: #E6E6E6;
+  --accent-foreground: #181818;
+  --destructive: #292929;
   --destructive-foreground: #FFFFFF;
-  --success: #18845B;
-  --warning: #A65C00;
-  --border: #B9A68B;
-  --input: #BFB09A;
-  --ring: #8F5D1F;
+  --success: #252525;
+  --warning: #494949;
+  --border: #D6D6D6;
+  --input: #909090;
+  --ring: #242424;
   /* Explicit system fallbacks so the kiosk never renders in a serif face if the
      bundled web font is unavailable (offline start-up, blocked fonts CDN). */
   font-family: var(--font-geist-sans), ui-sans-serif, system-ui, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, sans-serif;
-  --primary-hover: #684319;
-  --info: #2863B8;
+  --primary-hover: #303030;
+  --info: #383838;
 }
 
 /* The dashboard's coarse-pointer rule above sets a 44px floor on every
@@ -250,8 +250,8 @@
 :root {
   /* Cards are a 1px border, not a shadow; shadows mean "floating". */
   --shadow-card: none;
-  --shadow-card-hover: 0 1px 2px rgb(24 24 27 / 0.06);
-  --shadow-float: 0 8px 24px rgb(24 24 27 / 0.10);
+  --shadow-card-hover: 0 1px 2px rgb(24 24 24 / 0.06);
+  --shadow-float: 0 8px 24px rgb(24 24 24 / 0.10);
   --gradient-primary: linear-gradient(var(--primary), var(--primary));
   --motion-quick: 120ms;
   --motion-standard: 180ms;
@@ -276,7 +276,8 @@
     letter-spacing: -0.015em;
   }
   ::selection {
-    background: rgb(109 74 255 / 0.18);
+    background: var(--primary);
+    color: var(--primary-foreground);
   }
   :focus-visible {
     outline: 2px solid var(--ring);
@@ -353,4 +354,24 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+
+/* Monochrome applies to legacy visual utilities, SVGs, user-uploaded images,
+   QR chrome, portals and charts as well as token-based UI. Keep it on the
+   document root so fixed toolbars and sheets keep their viewport positioning.
+   Operational states still use their existing labels and icons. */
+@media screen and (forced-colors: none) {
+  html { filter: grayscale(1); }
+}
+@media print {
+  html { filter: grayscale(1); }
+}
+[data-slot="badge"][data-variant="destructive"],
+[data-slot="button"][data-variant="destructive"] {
+  border-style: dashed;
+  border-color: currentColor;
+}
+[data-slot="sidebar-menu-button"][data-active="true"] {
+  box-shadow: inset 2px 0 0 currentColor;
 }
