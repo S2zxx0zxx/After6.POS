@@ -37,7 +37,7 @@ public class ServerLinkPlugin extends Plugin {
 
     /** Which half of the app opens at start: "app" or "standalone". */
     static String mode(Context ctx) {
-        return prefs(ctx).getString(KEY_MODE, "app");
+        return "app";
     }
 
     /** True for addresses that only work on the restaurant network. */
@@ -134,7 +134,8 @@ public class ServerLinkPlugin extends Plugin {
             } catch (InterruptedException ignored) {}
             pick = ok[0] ? l : e;
         }
-        if (!pick.isEmpty()) prefs(ctx).edit().putString(KEY_ACTIVE, pick).apply();
+        if (!validUrl(pick)) return "";
+        prefs(ctx).edit().putString(KEY_ACTIVE, pick).apply();
         return pick;
     }
 
@@ -160,8 +161,8 @@ public class ServerLinkPlugin extends Plugin {
     @PluginMethod
     public void setMode(PluginCall call) {
         String m = call.getString("mode", "app");
-        if (!"app".equals(m) && !"standalone".equals(m)) {
-            call.reject("Unknown mode");
+        if (!"app".equals(m)) {
+            call.reject("This version uses the shared AFTER 6 POS server.");
             return;
         }
         prefs(getContext()).edit().putString(KEY_MODE, m).apply();
@@ -190,7 +191,15 @@ public class ServerLinkPlugin extends Plugin {
     }
 
     private static boolean validUrl(String u) {
-        return u != null && (u.startsWith("http://") || u.startsWith("https://"));
+        try {
+            java.net.URI uri = java.net.URI.create(u);
+            return "https".equals(uri.getScheme()) && uri.getHost() != null &&
+                !isLocalAddress(u) && uri.getUserInfo() == null && uri.getQuery() == null &&
+                uri.getFragment() == null && (uri.getPort() == -1 || uri.getPort() == 443) &&
+                (uri.getPath().isEmpty() || "/".equals(uri.getPath()));
+        } catch (Exception e) {
+            return false;
+        }
     }
 
     /** Save the addresses: {localUrl?, externalUrl?} (a single {url} from older callers also works). */
@@ -203,8 +212,8 @@ public class ServerLinkPlugin extends Plugin {
             if (isLocalAddress(one)) l = one;
             else e = one;
         }
-        if ((l.isEmpty() && e.isEmpty()) || (!l.isEmpty() && !validUrl(l)) || (!e.isEmpty() && !validUrl(e))) {
-            call.reject("Enter a full address such as http://192.168.1.20:1995");
+        if (!l.isEmpty() || !validUrl(e)) {
+            call.reject("Enter the shared AFTER 6 POS HTTPS address.");
             return;
         }
         prefs(getContext()).edit()

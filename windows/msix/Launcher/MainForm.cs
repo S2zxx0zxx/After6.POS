@@ -24,7 +24,7 @@ internal sealed class MainForm : Form
 
     public MainForm(EventWaitHandle activateEvent)
     {
-        Text = "Nodedr OrderRestro";
+        Text = "AFTER 6 POS";
         StartPosition = FormStartPosition.CenterScreen;
         Size = new Size(1360, 860);
         MinimumSize = new Size(900, 600);
@@ -118,48 +118,11 @@ internal sealed class MainForm : Form
 
     private async Task InitializeAsync()
     {
-        if (string.IsNullOrWhiteSpace(_config.Mode))
-        {
-            using var choiceDialog = new FirstRunChoiceForm();
-            var choiceResult = choiceDialog.ShowDialog(this);
-            if (choiceResult != DialogResult.OK || choiceDialog.Result is null)
-            {
-                Close();
-                return;
-            }
-
-            if (choiceDialog.Result == FirstRunChoice.Embedded)
-            {
-                _config.Mode = "embedded";
-                _config.ServerUrl = $"http://localhost:{ServerPaths.WebPort}";
-                _config.Save();
-                // Menu was built before this choice existed — rebuild so
-                // "Change server address…" is correctly hidden now.
-                Controls.Remove(MainMenuStrip);
-                BuildMenu();
-            }
-            else
-            {
-                await ChangeServerAsync(isFirstRun: true);
-                if (_config.ServerUrl is null) return; // user cancelled — ChangeServerAsync already closed the form
-                // Must be non-empty so this choice screen doesn't reappear
-                // on every future launch (see the IsNullOrWhiteSpace(Mode)
-                // check above) — "embedded" is the only value anything
-                // else checks for, so any other non-empty string means
-                // "thin client."
-                _config.Mode = "remote";
-                _config.Save();
-            }
-        }
-        else if (!_config.IsEmbedded &&
-                 (string.IsNullOrWhiteSpace(_config.ServerUrl) || !AppConfig.IsValidServerUrl(_config.ServerUrl, out _)))
+        _config.Mode = "remote";
+        if (_config.ServerUrl is null || !AppConfig.IsValidServerUrl(_config.ServerUrl, out _))
         {
             await ChangeServerAsync(isFirstRun: true);
-        }
-
-        if (_config.IsEmbedded && !await StartEmbeddedServerAsync())
-        {
-            return; // fatal error already shown
+            if (_config.ServerUrl is null || !AppConfig.IsValidServerUrl(_config.ServerUrl, out _)) return;
         }
 
         Directory.CreateDirectory(AppConfig.WebView2UserDataFolder);
@@ -178,7 +141,7 @@ internal sealed class MainForm : Form
             ShowFatalError(
                 "The Microsoft Edge WebView2 Runtime is required but isn't installed on this PC.\n\n" +
                 "Install it from https://go.microsoft.com/fwlink/p/?LinkId=2124703 (Evergreen " +
-                "Bootstrapper), then reopen Nodedr OrderRestro.");
+                "Bootstrapper), then reopen AFTER 6 POS.");
             return;
         }
         catch (Exception ex)
@@ -354,8 +317,8 @@ internal sealed class MainForm : Form
         };
         _supervisor.Faulted += message =>
         {
-            if (InvokeRequired) { BeginInvoke((Action)(() => _tray?.ShowBalloon("Nodedr OrderRestro", message))); return; }
-            _tray?.ShowBalloon("Nodedr OrderRestro", message);
+            if (InvokeRequired) { BeginInvoke((Action)(() => _tray?.ShowBalloon("AFTER 6 POS", message))); return; }
+            _tray?.ShowBalloon("AFTER 6 POS", message);
         };
 
         ShowStatus("Starting server…");
@@ -517,9 +480,9 @@ internal sealed class MainForm : Form
         {
             MessageBox.Show(
                 this,
-                "Local data removed. Windows Settings will now open — find \"Nodedr OrderRestro\" " +
+                "Local data removed. Windows Settings will now open — find \"AFTER 6 POS\" " +
                 "and click Uninstall to finish removing the app.",
-                "Nodedr OrderRestro",
+                "AFTER 6 POS",
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Information);
         }
@@ -530,7 +493,7 @@ internal sealed class MainForm : Form
                 $"The server was stopped, but some files could not be deleted automatically:\n\n{deleteError}\n\n" +
                 $"You can safely delete this folder by hand once OrderRestro is closed: {dataDir}\n\n" +
                 "Windows Settings will now open so you can uninstall the app.",
-                "Nodedr OrderRestro",
+                "AFTER 6 POS",
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Warning);
         }
@@ -559,7 +522,7 @@ internal sealed class MainForm : Form
             e.Cancel = true;
             Hide();
             _tray?.ShowBalloon(
-                "Nodedr OrderRestro",
+                "AFTER 6 POS",
                 "Still running in the background so other devices stay connected. Use the tray icon to reopen or fully stop it.",
                 ToolTipIcon.Info);
         }

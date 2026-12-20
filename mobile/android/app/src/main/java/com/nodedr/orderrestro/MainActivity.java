@@ -34,9 +34,9 @@ public class MainActivity extends BridgeActivity {
             } catch (JSONException ignored) {}
             this.config = new CapConfig.Builder(this)
                 .setServerUrl(server)
-                .setAllowNavigation(new String[] { "*" })
+                .setAllowNavigation(new String[0])
                 .setAndroidScheme("https")
-                .setAllowMixedContent(true)
+                .setAllowMixedContent(false)
                 .setErrorPath("offline.html")
                 .setPluginsConfiguration(plugins)
                 .create();
@@ -73,8 +73,7 @@ public class MainActivity extends BridgeActivity {
 
                 @android.webkit.JavascriptInterface
                 public void openStandalone() {
-                    getSharedPreferences(ServerLinkPlugin.PREFS, MODE_PRIVATE).edit().putString(ServerLinkPlugin.KEY_MODE, "standalone").apply();
-                    runOnUiThread(MainActivity.this::recreate);
+                    // Shared tills do not create separate on-device sales.
                 }
 
                 /**
@@ -145,7 +144,7 @@ public class MainActivity extends BridgeActivity {
         if (getBridge() == null || getBridge().getWebView() == null) return;
         getBridge().getWebView().setDownloadListener((url, userAgent, contentDisposition, mimeType, contentLength) -> {
             try {
-                if (url == null || !(url.startsWith("https://") || url.startsWith("http://"))) return;
+                if (url == null || !url.startsWith("https://")) return;
                 android.app.DownloadManager.Request r = new android.app.DownloadManager.Request(android.net.Uri.parse(url));
                 String cookie = android.webkit.CookieManager.getInstance().getCookie(url);
                 if (cookie != null) r.addRequestHeader("Cookie", cookie);

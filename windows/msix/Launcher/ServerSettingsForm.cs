@@ -4,7 +4,7 @@ namespace OrderRestro.Launcher;
 
 /// <summary>
 /// First-run (and "change server") dialog: the restaurant's own OrderRestro
-/// server address on the LAN, e.g. 192.168.1.50 or 192.168.1.50:1995. No
+/// server address on the LAN, Shared HTTPS POS address. No
 /// cloud account, no bundled server — this app is a pure client, per the
 /// hardening brief's offline-first / LAN-server requirement.
 ///
@@ -27,7 +27,7 @@ internal sealed class ServerSettingsForm : Form
 
     public ServerSettingsForm(string? currentUrl)
     {
-        Text = "Connect to OrderRestro";
+        Text = "Connect to AFTER 6 POS";
         FormBorderStyle = FormBorderStyle.FixedDialog;
         StartPosition = FormStartPosition.CenterScreen;
         MaximizeBox = false;
@@ -36,7 +36,7 @@ internal sealed class ServerSettingsForm : Form
 
         var titleLabel = new Label
         {
-            Text = "Connect to your restaurant's OrderRestro server",
+            Text = "Connect to the shared AFTER 6 POS",
             Font = new Font("Segoe UI", 11f, FontStyle.Bold),
             AutoSize = false,
             Location = new Point(20, 16),
@@ -72,7 +72,8 @@ internal sealed class ServerSettingsForm : Form
 
         _skipTestLink = new LinkLabel
         {
-            Text = "Server's fine, just connect without checking",
+            Visible = false,
+            TabStop = false,
             AutoSize = true,
             Location = new Point(20, 144),
             Font = new Font("Segoe UI", 8.5f),

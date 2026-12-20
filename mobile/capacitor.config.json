@@ -1,14 +1,14 @@
 {
-  "appId": "com.nodedr.orderrestro",
+  "appId": "in.theliquidlounge.after6pos",
   "appName": "AFTER 6 POS",
   "webDir": "www",
   "backgroundColor": "#ffffff",
   "server": {
     "androidScheme": "https",
-    "cleartext": true,
-    "allowNavigation": ["*"]
+    "cleartext": false,
+    "allowNavigation": []
   },
-  "android": { "allowMixedContent": true },
+  "android": { "allowMixedContent": false },
   "plugins": {
     "SplashScreen": { "launchShowDuration": 600, "backgroundColor": "#1b1510", "showSpinner": false },
     "PushNotifications": { "presentationOptions": ["badge", "sound", "alert"] },

@@ -34,7 +34,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>OrderRestro.Launcher</RootNamespace>
-    <AssemblyName>OrderRestro</AssemblyName>
+    <AssemblyName>After6POS</AssemblyName>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>..\Assets\app.ico</ApplicationIcon>
 
@@ -55,7 +55,7 @@
     <SelfContained>true</SelfContained>
 
     <Version>1.0.23.0</Version>
-    <Product>Nodedr OrderRestro</Product>
+    <Product>AFTER 6 POS</Product>
     <Company>Raktim Ranjit</Company>
     <Copyright>Copyright © Raktim Ranjit</Copyright>
   </PropertyGroup>

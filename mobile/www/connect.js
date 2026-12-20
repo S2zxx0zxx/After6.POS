@@ -107,9 +107,12 @@
 
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
-    var l = normalize(inLocal.value, 'local');
-    var o = normalize(inOnline.value, 'online');
-    if (!l && !o) { say('bad', 'Enter the server address, for example 192.168.1.20'); inLocal.focus(); return; }
+    var l = '', o = normalize(inOnline.value, 'online');
+    try {
+      var url = new URL(o);
+      if (url.protocol !== 'https:' || isLocal(o) || url.username || url.password || url.search || url.hash || url.port || url.pathname !== '/') throw Error();
+      o = url.origin;
+    } catch (_) { say('bad','Enter the shared HTTPS POS address provided by your manager.'); inOnline.focus(); return; }
     inLocal.value = l; inOnline.value = o;
     connect(l, o);
   });
@@ -154,7 +157,8 @@
   var timer = 0, seq = 0;
   function show(kind, text) { statusEl.className = 'msg ' + kind; statusEl.textContent = text; statusEl.hidden = !text; }
   async function liveCheck() {
-    var l = normalize(inLocal.value, 'local'), o = normalize(inOnline.value, 'online');
+    var l = '', o = normalize(inOnline.value, 'online');
+    if (o && (!o.startsWith('https://') || isLocal(o))) { show('bad','Use the shared HTTPS POS address.'); return; }
     var mine = ++seq;
     if (!l && !o) { show('', ''); return; }
     show('', 'Checking the connection...');

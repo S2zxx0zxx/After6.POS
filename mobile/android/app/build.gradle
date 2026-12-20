@@ -10,7 +10,7 @@ android {
     compileSdk rootProject.ext.compileSdkVersion
     buildFeatures { buildConfig true }
     defaultConfig {
-        applicationId "com.nodedr.orderrestro"
+        applicationId "in.theliquidlounge.after6pos"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 154000

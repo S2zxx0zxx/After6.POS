@@ -28,7 +28,7 @@ internal sealed class AppConfig
     // DataDir underneath it) — see that method's own comment for why MSIX
     // needs this at all (no uninstall-hook mechanism to do it automatically).
     internal static string ConfigDir =>
-        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "OrderRestro");
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "After6POS");
 
     public static string ConfigPath => Path.Combine(ConfigDir, "config.json");
 
@@ -72,7 +72,10 @@ internal sealed class AppConfig
     {
         uri = null;
         if (!Uri.TryCreate(value.Trim(), UriKind.Absolute, out var parsed)) return false;
-        if (parsed.Scheme != Uri.UriSchemeHttp && parsed.Scheme != Uri.UriSchemeHttps) return false;
+        if (parsed.Scheme != Uri.UriSchemeHttps || !parsed.IsDefaultPort || parsed.IsLoopback ||
+            parsed.HostNameType != UriHostNameType.Dns || !parsed.Host.Contains('.') ||
+            parsed.Host.EndsWith(".local", StringComparison.OrdinalIgnoreCase) || parsed.Host.EndsWith(".lan", StringComparison.OrdinalIgnoreCase) ||
+            parsed.UserInfo.Length != 0 || parsed.PathAndQuery != "/" || parsed.Fragment.Length != 0) return false;
         uri = parsed;
         return true;
     }
@@ -105,19 +108,13 @@ internal sealed class AppConfig
 
         if (!trimmed.Contains("://", StringComparison.Ordinal))
         {
-            trimmed = "http://" + trimmed;
+            trimmed = "https://" + trimmed;
         }
 
-        if (!Uri.TryCreate(trimmed, UriKind.Absolute, out var uri) ||
-            (uri.Scheme != Uri.UriSchemeHttp && uri.Scheme != Uri.UriSchemeHttps))
+        if (!IsValidServerUrl(trimmed, out var uri) || uri is null)
         {
-            error = "That doesn't look like a valid address. Example: 192.168.1.50 or 192.168.1.50:1995";
+            error = "Enter the shared AFTER 6 POS HTTPS address, without a path or port.";
             return false;
-        }
-
-        if (uri.IsDefaultPort)
-        {
-            uri = new UriBuilder(uri) { Port = DefaultServerPort }.Uri;
         }
 
         normalized = uri.ToString().TrimEnd('/');
@@ -135,9 +132,16 @@ internal sealed class AppConfig
     {
         try
         {
-            using var client = new HttpClient { Timeout = TimeSpan.FromSeconds(6) };
-            using var response = await client.GetAsync($"{serverUrl}/api/health", ct);
-            if (response.IsSuccessStatusCode) return (true, "Connected.");
+            using var handler = new HttpClientHandler { AllowAutoRedirect = false };
+            using var client = new HttpClient(handler) { Timeout = TimeSpan.FromSeconds(6) };
+            using var response = await client.GetAsync($"{serverUrl}/api/v1/auth/setup-status", ct);
+            if (response.IsSuccessStatusCode)
+            {
+                using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync(ct));
+                if (json.RootElement.TryGetProperty("isSetup", out var setup) && setup.ValueKind == JsonValueKind.True)
+                    return (true, "Connected.");
+                return (false, "This address does not have an active POS yet.");
+            }
             return (false, $"Reached that address, but it didn't respond like an OrderRestro server (HTTP {(int)response.StatusCode}).");
         }
         catch (OperationCanceledException) when (!ct.IsCancellationRequested)
