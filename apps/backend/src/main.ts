@@ -7,6 +7,8 @@ import { randomBytes } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { AppModule } from './app.module';
+import { AuthService } from './auth/auth.service';
+import { PrismaService } from './prisma/prisma.service';
 import { configureJsonBodyParsers } from './common/json-body-parsers';
 import { noindexMiddleware } from './common/noindex.middleware';
 import { uploadsDir } from './common/upload/image-upload.config';
@@ -110,6 +112,23 @@ async function bootstrap() {
     }),
   );
   app.use(noindexMiddleware);
+  const preview = process.env.AFTER6_PREVIEW_MODE === 'true';
+  if (preview) {
+    if (new URL(process.env.DATABASE_URL ?? '').pathname !== '/after6preview'
+        || process.env.DEMO_MODE !== 'true'
+        || process.env.DEMO_USER_EMAIL !== 'preview@after6.invalid') {
+      throw new Error('Public preview must use the isolated preview database');
+    }
+    // A public preview may show the UI but may not mutate records, trigger
+    // payment requests, configure integrations, or write operational settings.
+    app.use((req: import('express').Request, res: import('express').Response, next: import('express').NextFunction) => {
+      const path = req.path.toLowerCase().replace(/\\/+$/, '');
+      if (['GET', 'HEAD', 'OPTIONS'].includes(req.method) &&
+          !/^\\/api\\/v1\\/(backups?|integrations?|integration-api-keys|staff-api-keys|sync|system|payment-gateways)(\\/|$)/.test(path)) return next();
+      if (req.method === 'POST' && ['/api/v1/auth/demo-login', '/api/v1/auth/logout'].includes(path)) return next();
+      return res.status(403).json({ statusCode: 403, message: 'Temporary public preview is read-only.' });
+    });
+  }
   // Forwarded headers (X-Forwarded-For/-Proto) are ignored unless the operator
   // says how many proxy hops sit in front of this process. A number only —
   // never `true`, which would let any client spoof its address.
@@ -162,6 +181,30 @@ async function bootstrap() {
   }
 
   const port = process.env.PORT ?? 4000;
+  if (preview) {
+    await app.init();
+    const prisma = app.get(PrismaService);
+    const auth = app.get(AuthService);
+    const count = await prisma.restaurant.count();
+    if (count === 0) {
+      await auth.register({
+        restaurantName: 'AFTER 6 POS — Preview',
+        branchName: 'Test Branch',
+        ownerName: 'Preview Visitor',
+        email: 'preview@after6.invalid',
+        password: randomBytes(32).toString('hex'),
+        setupToken: process.env.SETUP_TOKEN,
+        regionalSettings: { country: 'IN', currency: 'INR', timezone: 'Asia/Kolkata', taxRegime: 'INDIA_GST' },
+      });
+    }
+    const visitor = await prisma.user.findFirst({
+      where: { email: 'preview@after6.invalid', isActive: true },
+      select: { id: true },
+    });
+    if (!visitor || await prisma.restaurant.count() !== 1 || await prisma.user.count() !== 1) {
+      throw new Error('Preview database contains unexpected accounts; refusing public access');
+    }
+  }
   await app.listen(port);
   console.log(`OrderRestro API listening on :${port} (docs at /api/docs)`);
 }
