@@ -122,9 +122,11 @@ async function bootstrap() {
     // A public preview may show the UI but may not mutate records, trigger
     // payment requests, configure integrations, or write operational settings.
     app.use((req: import('express').Request, res: import('express').Response, next: import('express').NextFunction) => {
-      const path = req.path.toLowerCase().replace(/\\/+$/, '');
-      if (['GET', 'HEAD', 'OPTIONS'].includes(req.method) &&
-          !/^\\/api\\/v1\\/(backups?|integrations?|integration-api-keys|staff-api-keys|sync|system|payment-gateways)(\\/|$)/.test(path)) return next();
+      const parts = req.path.toLowerCase().split('/').filter(Boolean);
+      const path = '/' + parts.join('/');
+      const sensitive = parts[0] === 'api' && parts[1] === 'v1' &&
+        ['backup', 'backups', 'integration', 'integrations', 'integration-api-keys', 'staff-api-keys', 'sync', 'system', 'payment-gateways'].includes(parts[2] ?? '');
+      if (['GET', 'HEAD', 'OPTIONS'].includes(req.method) && !sensitive) return next();
       if (req.method === 'POST' && ['/api/v1/auth/demo-login', '/api/v1/auth/logout'].includes(path)) return next();
       return res.status(403).json({ statusCode: 403, message: 'Temporary public preview is read-only.' });
     });
