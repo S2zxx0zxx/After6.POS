@@ -13,6 +13,17 @@ function generateNonce(): string {
 }
 
 export function proxy(request: NextRequest) {
+  // The temporary preview uses a separate read-only database. Never remove
+  // the authentication routes from a normal operational deployment.
+  if (process.env.AFTER6_PREVIEW_MODE === "true" &&
+      ["/", "/login", "/signup"].includes(request.nextUrl.pathname)) {
+    const target = request.nextUrl.clone();
+    target.pathname = "/demo";
+    target.search = "";
+    const redirect = NextResponse.redirect(target);
+    redirect.headers.set("Cache-Control", "private, no-store");
+    return redirect;
+  }
   const nonce = generateNonce();
   const csp = buildCsp({
     nonce,
