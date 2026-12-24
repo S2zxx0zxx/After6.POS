@@ -99,4 +99,4 @@ COPY --from=builder /repo/packages/types/node_modules ./packages/types/node_modu
 
 WORKDIR /repo/apps/backend
 EXPOSE 4000
-CMD ["sh", "-c", "npx prisma migrate deploy && node dist/src/main.js"]
+CMD ["sh", "prisma/start-after6.sh"]
