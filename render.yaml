@@ -1,0 +1,67 @@
+# Free-tier evaluation deployment. Not approved for live restaurant records
+# until local data migration, persistent upload storage and acceptance tests.
+# Render generates secrets; DATABASE_URL is entered securely in Dashboard.
+services:
+  - type: web
+    name: after6-pos-api
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: main
+    dockerfilePath: ./apps/backend/Dockerfile
+    dockerContext: .
+    autoDeployTrigger: 'off'
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: INTEGRATION_SECRET_KEY
+        generateValue: true
+      - key: SETUP_TOKEN
+        generateValue: true
+      - key: COOKIE_SECURE
+        value: 'true'
+      - key: ENABLE_SWAGGER
+        value: 'false'
+      - key: ALLOW_PUBLIC_SIGNUP
+        value: 'false'
+      - key: PORT
+        value: '4000'
+      - key: NODE_ENV
+        value: production
+      - key: UPLOADS_DIR
+        value: /data/uploads
+      - key: CORS_ORIGIN
+        fromService:
+          name: after6-pos
+          type: web
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: PUBLIC_BASE_URL
+        fromService:
+          name: after6-pos
+          type: web
+          envVarKey: RENDER_EXTERNAL_URL
+  - type: web
+    name: after6-pos
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: main
+    dockerfilePath: ./apps/web/Dockerfile
+    dockerContext: .
+    autoDeployTrigger: 'off'
+    healthCheckPath: /login
+    envVars:
+      - key: PORT
+        value: '3000'
+      - key: HOSTNAME
+        value: 0.0.0.0
+      - key: BACKEND_URL
+        fromService:
+          name: after6-pos-api
+          type: web
+          envVarKey: RENDER_EXTERNAL_URL
+previews:
+  generation: 'off'
