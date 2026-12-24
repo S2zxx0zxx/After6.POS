@@ -1,6 +1,16 @@
 #!/bin/sh
 set -eu
 
+# A disposable public preview must never share the operational database.
+if [ "${AFTER6_PREVIEW_MODE:-}" = "true" ]; then
+  export DATABASE_URL="$(node -e 'const u=new URL(process.env.DATABASE_URL); if(u.pathname!=="/after6pos") throw Error("Unexpected production database"); u.pathname="/after6preview"; process.stdout.write(u.href)')"
+  export DEMO_MODE=true
+  export DEMO_USER_EMAIL=preview@after6.invalid
+  export ALLOW_PUBLIC_SIGNUP=false
+  # Separate the signing key so preview sessions cannot be reused in production.
+  export JWT_SECRET="$(node -e 'const c=require("node:crypto");const s=process.env.JWT_SECRET;if(!s||s.length<32)throw Error("JWT secret required");process.stdout.write(c.createHmac("sha256",s).update("after6-public-preview-v1").digest("hex"))')"
+fi
+
 # Normal self-hosted installations retain the original migration flow.
 # Neon-specific recovery is explicit and only handles the known failed
 # gateway-history migration. Do not edit historical migration checksums.
